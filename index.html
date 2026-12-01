@@ -1,1 +1,1803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grupo de Trabajo: Formación para la Investigación · SAIE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --saie-blue: #2b4c9b;
+      --saie-blue-dark: #1d3570;
+      --saie-purple: #8e3b96;
+      --saie-purple-light: #f6eef7;
+      --saie-blue-light: #eef2fa;
+      --bg-page: #f8f9fc;
+      --bg-card: #ffffff;
+      --text-main: #1e2433;
+      --text-muted: #525c75;
+      --border-subtle: #e2e7f0;
+      --shadow-sm: 0 2px 10px rgba(29, 53, 112, 0.05);
+      --shadow-md: 0 10px 30px rgba(29, 53, 112, 0.08);
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Lora', Georgia, serif;
+      color: var(--saie-blue-dark);
+    }
+
+    a {
+      color: var(--saie-blue);
+      text-decoration: none;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--saie-purple);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ================= HEADER & NAV ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-acronym {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--saie-purple);
+    }
+
+    .brand-title {
+      font-family: 'Lora', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--saie-blue-dark);
+      line-height: 1.2;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      display: inline-block;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-main);
+      border-radius: 8px;
+    }
+
+    nav a:hover {
+      background-color: var(--saie-blue-light);
+      color: var(--saie-blue-dark);
+    }
+
+    .nav-cta {
+      background-color: var(--saie-blue);
+      color: #ffffff !important;
+      font-weight: 600;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--saie-purple) !important;
+      color: #ffffff !important;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      background: linear-gradient(135deg, #1b3168 0%, #2b4c9b 58%, #6d3478 100%);
+      color: #ffffff;
+      padding: 4.5rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+      background-size: 26px 26px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      color: #ffffff;
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      line-height: 1.18;
+      margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 1.75rem;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background-color: #ffffff;
+      color: var(--saie-blue-dark);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--saie-blue-light);
+      color: var(--saie-blue-dark);
+    }
+
+    .btn-outline {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .hero-photo-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 45px rgba(13, 25, 58, 0.32);
+    }
+
+    .hero-photo-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #182b5c;
+      aspect-ratio: 4 / 3;
+      position: relative;
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      display: block;
+    }
+
+    .hero-photo-caption {
+      padding: 0.75rem 0.35rem 0.2rem;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .hero-photo-caption a {
+      color: #ffffff;
+      font-size: 0.78rem;
+      text-decoration: underline;
+      white-space: nowrap;
+    }
+
+    /* ================= SECTIONS GENERAL ================= */
+    section {
+      padding: 4.5rem 0;
+    }
+
+    section.alt-bg {
+      background-color: #ffffff;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      max-width: 760px;
+      margin-bottom: 2.75rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--saie-purple);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+    }
+
+    /* ================= PRESENTACIÓN ================= */
+    .presentacion-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .prose-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prose-card p + p {
+      margin-top: 1.15rem;
+    }
+
+    .highlight-quote {
+      margin-top: 1.5rem;
+      padding: 1.15rem 1.35rem;
+      background: var(--saie-blue-light);
+      border-left: 4px solid var(--saie-blue);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.96rem;
+      color: var(--saie-blue-dark);
+    }
+
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--saie-purple);
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.88rem;
+      top: 0.35rem;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--saie-blue);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--saie-purple);
+    }
+
+    .timeline-year {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--saie-purple);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .timeline-item h4 {
+      font-size: 1rem;
+      margin: 0.15rem 0 0.3rem;
+    }
+
+    .timeline-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= OBJETIVOS ================= */
+    .objetivos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .objetivo-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .objetivo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--saie-blue);
+    }
+
+    .objetivo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--saie-blue-light);
+      color: var(--saie-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .objetivo-card:nth-child(even) .objetivo-icon {
+      background: var(--saie-purple-light);
+      color: var(--saie-purple);
+    }
+
+    .objetivo-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .objetivo-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= TEMÁTICAS ================= */
+    .ejes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+      margin-bottom: 3rem;
+    }
+
+    .eje-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--saie-blue);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .eje-card.purple {
+      border-top-color: var(--saie-purple);
+    }
+
+    .eje-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: var(--saie-blue-light);
+      color: var(--saie-blue);
+      margin-bottom: 0.75rem;
+    }
+
+    .eje-card.purple .eje-tag {
+      background: var(--saie-purple-light);
+      color: var(--saie-purple);
+    }
+
+    .eje-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .eje-card ul {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .matriz-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .matriz-box h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .matriz-box > p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    details.problematica {
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      background: var(--bg-page);
+      overflow: hidden;
+    }
+
+    details.problematica[open] {
+      border-color: var(--saie-blue);
+      background: #ffffff;
+    }
+
+    details.problematica summary {
+      list-style: none;
+      padding: 1.1rem 1.35rem;
+      font-weight: 600;
+      color: var(--saie-blue-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    details.problematica summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.problematica summary::after {
+      content: "+";
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--saie-purple);
+      transition: transform 0.2s ease;
+    }
+
+    details.problematica[open] summary::after {
+      content: "−";
+    }
+
+    .problematica-body {
+      padding: 0 1.35rem 1.35rem;
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+      padding-top: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .problematica-col h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--saie-purple);
+      margin-bottom: 0.5rem;
+    }
+
+    .problematica-col ul {
+      padding-left: 1.1rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    /* ================= FORMACIÓN ================= */
+    .formacion-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2.25rem;
+    }
+
+    .formacion-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .formacion-header.with-divider {
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+      align-items: flex-start;
+    }
+
+    .inst-pill {
+      display: inline-block;
+      background: var(--saie-blue-light);
+      color: var(--saie-blue-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .formacion-header h3 {
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--saie-blue-light);
+      color: var(--saie-blue-dark);
+      font-weight: 600;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .doc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-saie {
+      background-color: var(--saie-blue);
+      color: #ffffff;
+    }
+
+    .btn-saie:hover {
+      background-color: var(--saie-blue-dark);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--saie-blue-dark);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--saie-blue);
+      background-color: var(--saie-blue-light);
+    }
+
+    .sesiones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+
+    .sesion-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .sesion-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .sesion-meta {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--saie-purple);
+    }
+
+    .doc-link:hover {
+      color: var(--saie-blue-dark);
+      text-decoration: underline;
+    }
+
+    /* ================= INTEGRANTES & HOMENAJE ================= */
+    .homenaje-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f5f2f8 100%);
+      border: 1px solid #d9cce3;
+      border-left: 5px solid var(--saie-purple);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      margin-bottom: 2.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .homenaje-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--saie-purple-light);
+      color: var(--saie-purple);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .homenaje-grid {
+      display: grid;
+      grid-template-columns: 230px 1fr 1.05fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .portrait-box {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.65rem;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+
+    .portrait-box img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .portrait-caption {
+      margin-top: 0.6rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .homenaje-bio h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .homenaje-dates {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--saie-purple);
+      margin-bottom: 1rem;
+    }
+
+    .homenaje-bio p {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      margin-bottom: 0.85rem;
+    }
+
+    .video-box {
+      background: #141b2d;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .video-ratio {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+    }
+
+    .video-ratio iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-caption {
+      background: #ffffff;
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .integrantes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .member-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .member-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--saie-blue), var(--saie-purple));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .member-card h3 {
+      font-size: 1.06rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .member-inst {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .member-mail {
+      font-size: 0.83rem;
+      font-weight: 500;
+      word-break: break-all;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: #16254c;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 3.5rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand h3 {
+      color: #ffffff;
+      font-size: 1.12rem;
+    }
+
+    footer h4 {
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 0.9rem;
+    }
+
+    footer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    footer a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.83rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .presentacion-grid,
+      .homenaje-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-box {
+        max-width: 260px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-wrapper {
+        flex-direction: column;
+        padding: 0.85rem 0;
+        align-items: flex-start;
+      }
+
+      nav ul {
+        gap: 0.25rem;
+      }
+
+      nav a {
+        padding: 0.4rem 0.65rem;
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ENCABEZADO Y NAVEGACIÓN ================= -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#inicio" class="brand" aria-label="Inicio - Grupo de Trabajo Formación para la Investigación SAIE">
+        <!-- Logotipo institucional SAIE -->
+        <svg class="brand-logo" viewBox="0 0 100 100" role="img" aria-label="Logo Sociedad Argentina de Investigación en Educación">
+          <rect x="6" y="6" width="41" height="41" rx="3" fill="#2b4c9b" />
+          <text x="26.5" y="34" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="24">S</text>
+          <rect x="53" y="13" width="41" height="41" rx="3" fill="#8e3b96" />
+          <text x="73.5" y="41" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="24">A</text>
+          <rect x="6" y="53" width="41" height="41" rx="3" fill="#8e3b96" />
+          <text x="26.5" y="81" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="24">I</text>
+          <rect x="53" y="60" width="41" height="34" rx="3" fill="#2b4c9b" />
+          <text x="73.5" y="84" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="22">E</text>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-acronym">Sociedad Argentina de Investigación en Educación</span>
+          <span class="brand-title">GT Formación para la Investigación</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#presentacion">Presentación</a></li>
+          <li><a href="#objetivos">Objetivos</a></li>
+          <li><a href="#tematicas">Temáticas</a></li>
+          <li><a href="#formacion">Formación</a></li>
+          <li><a href="#integrantes">Integrantes</a></li>
+          <li><a href="mailto:gtfi.saie@gmail.com" class="nav-cta">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= PORTADA ================= -->
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">Grupo de Trabajo · SAIE</div>
+        <h1>Formación para la investigación</h1>
+        <p class="hero-subtitle">
+          Espacio federal y regional de reflexión, intercambio académico y producción colectiva sobre la enseñanza de la investigación y la dirección de tesis en Ciencias Sociales y Humanidades.
+        </p>
+        <div class="hero-actions">
+          <a href="#presentacion" class="btn btn-primary">Conocer el grupo</a>
+          <a href="#formacion" class="btn btn-outline">Diplomatura y Coloquio</a>
+          <a href="mailto:gtfi.saie@gmail.com" class="btn btn-outline">gtfi.saie@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="hero-photo-card">
+        <div class="hero-photo-frame">
+          <img
+            src="https://lh3.googleusercontent.com/d/12LTjFBA99SBXdBZ9lcVK6Ta_19x6Hhs8"
+            onerror="this.onerror=null;this.src='https://drive.google.com/uc?export=view&id=12LTjFBA99SBXdBZ9lcVK6Ta_19x6Hhs8';"
+            alt="Integrantes del Grupo de Trabajo Formación para la investigación junto al estandarte institucional de la SAIE"
+          />
+        </div>
+        <div class="hero-photo-caption">
+          <span>Integrantes del Grupo de Trabajo junto al estandarte institucional de la SAIE.</span>
+          <a href="https://drive.google.com/file/d/12LTjFBA99SBXdBZ9lcVK6Ta_19x6Hhs8/view?usp=sharing" target="_blank" rel="noopener">Ver en Drive ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRESENTACIÓN DEL GRUPO ================= -->
+  <section id="presentacion">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Identidad y trayectoria</span>
+        <h2>Presentación del Grupo de Trabajo</h2>
+        <p>
+          Una iniciativa federal nacida en el seno de la Sociedad Argentina de Investigación en Educación (SAIE) para abordar los desafíos pedagógicos e institucionales de formar investigadores.
+        </p>
+      </div>
+
+      <div class="presentacion-grid">
+        <div class="prose-card">
+          <p>
+            Desde mediados de los años noventa en América Latina y en el mundo crecieron exponencialmente las maestrías y doctorados —especialmente en Ciencias Sociales y Humanidades— y, con ello, la demanda de directores y supervisores de tesis para acompañar la tarea de las y los tesistas.
+          </p>
+          <p>
+            Hasta el momento, esta demanda permanece insatisfecha tanto en cantidad como en calidad. Muchos supervisores se desempeñan por ensayo y error, replicando los modelos que tuvieron como tesistas, contando únicamente con su experiencia previa en investigación y su conocimiento experto en el tema, sin formación específica para la supervisión ni reglamentaciones institucionales explícitas sobre el desempeño del rol.
+          </p>
+          <p>
+            Frente a esta problemática, el Grupo de Trabajo comenzó sus acciones en el año <strong>2023</strong> con carácter federal y regional, reuniendo a investigadoras y docentes de diversas universidades públicas y privadas de Argentina y Uruguay interesadas en la formación en investigación en Ciencias Sociales, y en particular en Educación.
+          </p>
+          <div class="highlight-quote">
+            El grupo articula miradas sobre la dirección de tesis y sobre los procesos curriculares, didácticos y pedagógicos que sostienen la formación de investigadores tanto en el grado como en el posgrado.
+          </div>
+        </div>
+
+        <div class="timeline-card">
+          <h3>Recorrido del Grupo</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-year">2023 · Creación</span>
+              <h4>Conformación federal en la SAIE</h4>
+              <p>Tras la Asamblea Ordinaria de la SAIE, investigadoras de distintas universidades conforman el GT con el impulso fundador de la Dra. Catalina Wainerman.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">2023 – 2024 · Primera etapa</span>
+              <h4>El rol de dirección y supervisión de tesis</h4>
+              <p>Análisis de las demandas crecientes no resueltas en programas doctorales y de maestría, vacancias normativas y tensiones en la tutoría.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">2025 – 2026 · Expansión</span>
+              <h4>Formación en grado, posgrado y profesionalización</h4>
+              <p>Ampliación hacia la pedagogía de la investigación en educación superior, creación de la Diplomatura Superior en la UNRN y eje propio en el VI Coloquio de la SAIE.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OBJETIVOS DEL GRUPO ================= -->
+  <section id="objetivos" class="alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Propósitos institucionales</span>
+        <h2>Objetivos del Grupo</h2>
+        <p>
+          El trabajo colectivo del grupo se orienta a fortalecer la comunidad académica mediante el intercambio sostenido, la investigación conjunta y el diseño de propuestas formativas.
+        </p>
+      </div>
+
+      <div class="objetivos-grid">
+        <article class="objetivo-card">
+          <div class="objetivo-icon">01</div>
+          <h3>Intercambio de reflexiones y experiencias</h3>
+          <p>
+            Compartir saberes situados, diagnósticos institucionales y prácticas pedagógicas vinculadas a la enseñanza de la investigación y al acompañamiento de tesistas en diversas universidades.
+          </p>
+        </article>
+
+        <article class="objetivo-card">
+          <div class="objetivo-icon">02</div>
+          <h3>Sistematización bibliográfica</h3>
+          <p>
+            Relevar, discutir y construir un acervo teórico-metodológico actualizado sobre supervisión doctoral, didáctica de la investigación y escritura académica.
+          </p>
+        </article>
+
+        <article class="objetivo-card">
+          <div class="objetivo-icon">03</div>
+          <h3>Investigaciones conjuntas</h3>
+          <p>
+            Impulsar estudios interinstitucionales sobre el fenómeno «Todo menos la tesis» (ABD), las condiciones materiales del rol tutorial y las propuestas curriculares de formación.
+          </p>
+        </article>
+
+        <article class="objetivo-card">
+          <div class="objetivo-icon">04</div>
+          <h3>Red de estudio y propuestas curriculares</h3>
+          <p>
+            Consolidar una red federal sobre formación para la investigación en grado y posgrado y sentar bases curriculares para la profesionalización de directores/as de tesis.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TEMÁTICAS QUE ABORDA ================= -->
+  <section id="tematicas">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Líneas de indagación</span>
+        <h2>Temáticas que aborda</h2>
+        <p>
+          El grupo organiza su reflexión en torno a dos grandes ejes centrales y una matriz de problemáticas para el debate académico.
+        </p>
+      </div>
+
+      <div class="ejes-grid">
+        <article class="eje-card">
+          <span class="eje-tag">Eje Temático A</span>
+          <h3>El rol del/a supervisor/a de tesis</h3>
+          <ul>
+            <li>Reflexionar sobre la formación del supervisor/director en sus múltiples dimensiones: marcos teóricos, criterios metodológicos, pedagogía y didáctica, habilidades blandas, sensibilidad psicológica y gestión.</li>
+            <li>Identificar nudos obturadores y potenciadores durante el proceso de producción de la tesis.</li>
+            <li>Indagar sobre la formación de otros actores clave: coordinadores de talleres de tesis, evaluadores y jurados.</li>
+            <li>Sentar las bases del conocimiento necesario para diseñar propuestas curriculares de formación de directores/as.</li>
+          </ul>
+        </article>
+
+        <article class="eje-card purple">
+          <span class="eje-tag">Eje Temático B</span>
+          <h3>La formación para la investigación en grado y posgrado</h3>
+          <ul>
+            <li>Abordar la necesidad de formar en investigación en las licenciaturas y desarrollar la actitud investigativa en los profesorados.</li>
+            <li>Analizar la relación entre pedagogía de la formación en prácticas profesionales y pedagogía de la formación en investigación.</li>
+            <li>Identificar las competencias investigativas básicas y los contenidos sustanciales para cada nivel formativo.</li>
+            <li>Articular los espacios curriculares metodológicos (Epistemología, Metodología, Talleres) con los saberes sustantivos de cada campo disciplinar.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="matriz-box">
+        <h3>Matriz de problemáticas y preguntas disparadoras</h3>
+        <p>Desplegá cada problemática para explorar los problemas detectados, las preguntas de discusión y las dimensiones de análisis propuestas por el grupo.</p>
+
+        <div class="accordion-list">
+          <details class="problematica" open>
+            <summary>1. El rol del/a supervisor/a de tesis</summary>
+            <div class="problematica-body">
+              <div class="problematica-col">
+                <h4>Problemas detectados</h4>
+                <ul>
+                  <li>Invisibilización del rol por parte del sistema de educación superior.</li>
+                  <li>Ausencia de reconocimiento de sus características diferenciales respecto de la docencia universitaria tradicional.</li>
+                  <li>Condiciones materiales y falta de reconocimiento laboral del ejercicio tutorial.</li>
+                </ul>
+              </div>
+              <div class="problematica-col">
+                <h4>Preguntas para la discusión</h4>
+                <ul>
+                  <li>¿Debe tener una formación formal quien dirige una tesis?</li>
+                  <li>¿Debe realizar una carrera profesional de investigador?</li>
+                  <li>¿Es necesaria la profesionalización del rol en maestrías y doctorados?</li>
+                </ul>
+              </div>
+              <div class="problematica-col">
+                <h4>Dimensiones de análisis</h4>
+                <ul>
+                  <li><strong>Normativa e institucional:</strong> definición del rol en reglamentos oficiales.</li>
+                  <li><strong>Pedagógica y formativa:</strong> instancias de capacitación en facultades.</li>
+                  <li><strong>Prospectiva:</strong> políticas públicas para visibilizar y jerarquizar la tarea.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="problematica">
+            <summary>2. Gestión y coordinación académica de doctorados y maestrías</summary>
+            <div class="problematica-body">
+              <div class="problematica-col">
+                <h4>Problemas detectados</h4>
+                <ul>
+                  <li>Ausencia de dispositivos institucionales de acompañamiento durante la elaboración de la tesis hasta su defensa.</li>
+                  <li>Falta de trayectos articulados desde la gestión y coordinación académica de las carreras.</li>
+                  <li>Soledad del trabajo de dirección cuando los tesistas no integran equipos de investigación del director.</li>
+                </ul>
+              </div>
+              <div class="problematica-col">
+                <h4>Preguntas para la discusión</h4>
+                <ul>
+                  <li>¿Cómo se apuntala desde la carrera el desarrollo de los trabajos finales?</li>
+                  <li>¿Qué sucede cuando el director es externo a la maestría o doctorado?</li>
+                  <li>¿Cuál es el momento oportuno de inserción del director en el currículum?</li>
+                </ul>
+              </div>
+              <div class="problematica-col">
+                <h4>Dimensiones de análisis</h4>
+                <ul>
+                  <li>Inserción de las temáticas de tesis en los ejes de investigación de equipos consolidados («paraguas teórico»).</li>
+                  <li>Articulación entre enseñanza de metodología, talleres de escritura y tarea del director.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="problematica">
+            <summary>3. Fenómeno ABD / TMT («Todo menos la tesis»)</summary>
+            <div class="problematica-body">
+              <div class="problematica-col">
+                <h4>Problemas detectados</h4>
+                <ul>
+                  <li>Los trabajos finales de cada espacio curricular muchas veces no apuntan progresivamente al trabajo de tesis.</li>
+                  <li>Altas tasas de deserción o prolongación excesiva de los plazos en la etapa final de escritura.</li>
+                </ul>
+              </div>
+              <div class="problematica-col">
+                <h4>Preguntas para la discusión</h4>
+                <ul>
+                  <li>¿Qué factores institucionales, pedagógicos y subjetivos se asocian a la no finalización de la tesis?</li>
+                  <li>¿Son homogéneas o diferenciales las tasas de deserción entre campos disciplinares?</li>
+                </ul>
+              </div>
+              <div class="problematica-col">
+                <h4>Dimensiones de análisis</h4>
+                <ul>
+                  <li>Seguimiento de trayectorias reales versus tiempos teóricos previstos en los planes de estudio.</li>
+                  <li>Dispositivos de acompañamiento sostenido en la etapa pos-cursada.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <details class="problematica">
+            <summary>4. Aspectos curriculares y pedagógicos de las propuestas de posgrado</summary>
+            <div class="problematica-body">
+              <div class="problematica-col">
+                <h4>Problemas detectados</h4>
+                <ul>
+                  <li>Criterios de selección de contenidos en Epistemología, Metodología y Talleres de Tesis.</li>
+                  <li>Desarticulación entre los espacios curriculares metodológicos y los seminarios sustantivos.</li>
+                </ul>
+              </div>
+              <div class="problematica-col">
+                <h4>Preguntas para la discusión</h4>
+                <ul>
+                  <li>¿En qué se diferencia el trabajo final de una maestría académica y una tesis doctoral?</li>
+                  <li>¿Cómo resolver la tensión entre rigurosidad metodológica y creatividad?</li>
+                  <li>¿Qué lugar ocupa la teoría frente a una formación puramente artesanal?</li>
+                </ul>
+              </div>
+              <div class="problematica-col">
+                <h4>Dimensiones de análisis</h4>
+                <ul>
+                  <li>Construcción de códigos profesionales compartidos que orienten sin encorsetar.</li>
+                  <li>Investigación en equipo versus investigación solitaria en tesis de grado, maestría y doctorado.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FORMACIÓN Y ACTIVIDADES ACADÉMICAS ================= -->
+  <section id="formacion" class="alt-bg">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Propuestas formativas y producción científica</span>
+        <h2>Formación</h2>
+        <p>
+          Iniciativas de formación académica de posgrado y espacios de intercambio científico desarrollados por el Grupo de Trabajo.
+        </p>
+      </div>
+
+      <!-- BLOQUE 1: DIPLOMATURA SUPERIOR UNRN (SOLO NOMBRE Y RESOLUCIÓN) -->
+      <article class="formacion-card">
+        <div class="formacion-header">
+          <div>
+            <span class="inst-pill">Universidad Nacional de Río Negro · Sede Andina</span>
+            <h3>Diplomatura Superior en Dirección de Tesistas de Posgrado</h3>
+          </div>
+          <a href="RESOLUCIÓN DIPLOMATURA.pdf" target="_blank" rel="noopener" class="btn btn-saie">
+            Ver Resolución UNRN N° 1617/2026 (PDF)
+          </a>
+        </div>
+      </article>
+
+      <!-- BLOQUE 2: PARTICIPACIÓN EN EL VI COLOQUIO DE LA SAIE (UNMDP) -->
+      <article class="formacion-card" id="coloquio-ponencias" style="margin-bottom: 0;">
+        <div class="formacion-header with-divider">
+          <div>
+            <span class="inst-pill">Universidad Nacional de Mar del Plata · Septiembre – Octubre 2026</span>
+            <h3>Participación con eje propio «Formación para la investigación» en el VI Coloquio de la SAIE</h3>
+          </div>
+          <span class="eje-tag" style="background: var(--saie-purple-light); color: var(--saie-purple);">21 Ponencias Presentadas</span>
+        </div>
+
+        <p>
+          Tras tres años de trabajo federal ininterrumpido, el Grupo de Trabajo participó con eje propio —denominado <strong>«Formación para la investigación»</strong>— en el <strong>VI Coloquio de Investigación Educativa en Argentina</strong> de la SAIE, realizado en la Universidad Nacional de Mar del Plata (30 de septiembre al 2 de octubre de 2026). La convocatoria reunió 21 ponencias de universidades nacionales y extranjeras distribuidas en tres sesiones de intercambio dialogado.
+        </p>
+
+        <div class="sesiones-grid">
+          <div class="sesion-card">
+            <div>
+              <h4>Sesión 1: Formación para la Investigación en el Nivel de Grado</h4>
+              <p class="sesion-meta">Coordinadoras: Lilián Bentancur · Celia Galvalisi (7 ponencias)</p>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">
+                Análisis de prácticas de enseñanza de la investigación en cátedras de grado y estudios comparados en carreras de educación y ciencias económicas.
+              </p>
+            </div>
+            <a href="orientaciones-grado.pdf" target="_blank" rel="noopener" class="doc-link">
+              Abrir documento de orientaciones — Grado (PDF) →
+            </a>
+          </div>
+
+          <div class="sesion-card">
+            <div>
+              <h4>Sesión 2: Formación para la Investigación en el Nivel de Posgrado</h4>
+              <p class="sesion-meta">Coordinadoras: Corina Lusquiños · Liliana Sanjurjo · Sandra Pittet (7 ponencias)</p>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">
+                Debate sobre dimensiones macro (políticas y expansión de posgrados en Argentina y Brasil) y dimensiones micro (dispositivos pedagógicos y didácticos).
+              </p>
+            </div>
+            <a href="orientaciones-posgrado.pdf" target="_blank" rel="noopener" class="doc-link">
+              Abrir documento de orientaciones — Posgrado (PDF) →
+            </a>
+          </div>
+
+          <div class="sesion-card">
+            <div>
+              <h4>Sesión 3: Escritura y Tutoría</h4>
+              <p class="sesion-meta">Coordinadoras: Natalia Sgreccia · María Angélica Sangronis (7 ponencias)</p>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">
+                Reflexión sobre el acompañamiento tutorial, la retroalimentación dialógica, los grupos de escritura, las rúbricas y la defensa doctoral.
+              </p>
+            </div>
+            <a href="orientaciones-escritura-tutoria.pdf" target="_blank" rel="noopener" class="doc-link">
+              Abrir documento de orientaciones — Escritura y Tutoría (PDF) →
+            </a>
+          </div>
+        </div>
+
+        <div class="doc-actions">
+          <a href="#listado-ponencias-saie" class="btn btn-saie" onclick="document.getElementById('listado-ponencias-saie').open = true;">
+            Ver enlace y catálogo completo de ponencias presentadas
+          </a>
+          <a href="orientaciones-grado.pdf" target="_blank" rel="noopener" class="btn btn-secondary">PDF Grado</a>
+          <a href="orientaciones-posgrado.pdf" target="_blank" rel="noopener" class="btn btn-secondary">PDF Posgrado</a>
+          <a href="orientaciones-escritura-tutoria.pdf" target="_blank" rel="noopener" class="btn btn-secondary">PDF Escritura y Tutoría</a>
+        </div>
+
+        <details id="listado-ponencias-saie" class="problematica" style="margin-top: 1.35rem;">
+          <summary>Catálogo completo de ponencias presentadas en el eje «Formación para la investigación» (SAIE – UNMDP 2026)</summary>
+          <div style="padding: 1.25rem;">
+            <h4 style="margin-bottom: 0.65rem;">Sesión 1: Formación para la Investigación en el Nivel de Grado</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Título de la ponencia</th>
+                    <th>Autoras / Autores</th>
+                    <th>Institución</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Reflexiones iniciales sobre la formación en investigación en el Nivel superior de la localidad de Esquel</td>
+                    <td>Pablo L. Acciaresi, Anabel Favier</td>
+                    <td>Universidad Nacional de la Patagonia San Juan Bosco (Chubut)</td>
+                  </tr>
+                  <tr>
+                    <td>Investigación formativa en Ciencias de la Educación: identificación de áreas temáticas predominantes en producciones estudiantiles</td>
+                    <td>Francisco Saenz, Ma. Paz Agarraberes, Huilén Pergolesi Fuentes</td>
+                    <td>Universidad Nacional del Sur (UNS)</td>
+                  </tr>
+                  <tr>
+                    <td>Investigación formativa en Ciencias de la Educación: los niveles de complejidad de los objetivos generales de estudiantes</td>
+                    <td>María Paz Agarraberes, Huilén Pergolesi Fuentes</td>
+                    <td>Universidad Nacional del Sur (UNS)</td>
+                  </tr>
+                  <tr>
+                    <td>La enseñanza del estado de la cuestión en la formación en investigación en carreras de grado (Cátedra Investigación Educativa I)</td>
+                    <td>Daniela Altairo, Agustina Luques, Thomas Elía</td>
+                    <td>FaHCE – Universidad Nacional de La Plata (UNLP)</td>
+                  </tr>
+                  <tr>
+                    <td>Decisiones orientadas a la formación de capacidades científicas en carreras de grado en ciencias económicas</td>
+                    <td>Antonella Schifrin, Facundo Luis Ragusa</td>
+                    <td>Universidad Nacional de La Matanza (UNLaM)</td>
+                  </tr>
+                  <tr>
+                    <td>Investigación formativa en carreras de grado: hacia una didáctica de la investigación científica en la Universidad de Flores</td>
+                    <td>Julieta Gómez Zeliz</td>
+                    <td>Universidad de Flores (UFLO)</td>
+                  </tr>
+                  <tr>
+                    <td>La formación para la investigación. Una discusión imprescindible en la educación universitaria argentina</td>
+                    <td>Celia Fabiana Galvalisi</td>
+                    <td>Universidad Nacional de Villa María (UNVM)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 style="margin: 1.5rem 0 0.65rem;">Sesión 2: Formación para la Investigación en el Nivel de Posgrado</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Título de la ponencia</th>
+                    <th>Autoras / Autores</th>
+                    <th>Institución</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>GT 02.19 · Proceso de Formación en los Programas de Posgrado Brasileños: el caso de la Facultad de Educación de UNICAMP</td>
+                    <td>Luis Enrique Aguilar, André Luis Dolensko, Edson García Ferraz Jr.</td>
+                    <td>Universidade Estadual de Campinas (UNICAMP), Brasil</td>
+                  </tr>
+                  <tr>
+                    <td>GT 02.08 · Doctorados en Educación en Argentina: ¿aporte a la excelencia del conocimiento o extensión de la escolarización?</td>
+                    <td>Corina Lusquiños</td>
+                    <td>Universidad Blas Pascal</td>
+                  </tr>
+                  <tr>
+                    <td>GT 02.15 · La formación de investigadores en educación en el NOA: un mapeo en construcción</td>
+                    <td>Nancy Edith Chiliguay, Andrea Beatriz Álvarez</td>
+                    <td>FHyCS – Universidad Nacional de Jujuy (UNJu)</td>
+                  </tr>
+                  <tr>
+                    <td>GT 02.03 · La enseñanza y el aprendizaje de los procesos investigativos en los posgrados. Maestría en Práctica Docente</td>
+                    <td>Liliana Sanjurjo, Norma Placci, Alicia Caporossi</td>
+                    <td>Facultad de Humanidades y Artes – UNR</td>
+                  </tr>
+                  <tr>
+                    <td>GT 02.13 · Formarse para investigar: mediaciones y redes en las trayectorias de mujeres primera generación universitaria</td>
+                    <td>Fernanda Abril Ruiz Diaz, Miriam Liset Flores, Lisel Silvestri</td>
+                    <td>Instituto de Investigaciones en Educación – UNNE</td>
+                  </tr>
+                  <tr>
+                    <td>GT 02.20 · Más allá de la metodología: formar para la investigación en educación desde experiencias situadas en posgrado</td>
+                    <td>Lorena Di Lorenzo, Silvia Baldivieso</td>
+                    <td>Universidad Nacional de San Luis (UNSL)</td>
+                  </tr>
+                  <tr>
+                    <td>GT 02.21 · Arte, empiria y colaboración: un dispositivo didáctico para la formación del oficio de investigar en el posgrado</td>
+                    <td>Marcela Agulló, Susan De Angelis, Ana Clara Monteverde</td>
+                    <td>IICE – Universidad de Buenos Aires (UBA)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 style="margin: 1.5rem 0 0.65rem;">Sesión 3: Escritura y Tutoría</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Título de la ponencia</th>
+                    <th>Autoras / Autores</th>
+                    <th>Institución</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Concepciones del rol de tutores noveles de maestría: un estudio en Ciencias Sociales y Humanas en Uruguay</td>
+                    <td>Lilián Bentancur</td>
+                    <td>Universidad CLAEH – Uruguay</td>
+                  </tr>
+                  <tr>
+                    <td>¿Qué agradecen los tesistas a sus directores en sus informes de trabajo final de carrera? Un estudio en doctorados de la FCEIA-UNR</td>
+                    <td>Natalia Sgreccia</td>
+                    <td>Universidad Nacional de Rosario y CONICET</td>
+                  </tr>
+                  <tr>
+                    <td>¿Qué prácticas de enseñanza son valoradas por tesistas de posgrado en función de la escritura de la tesis?</td>
+                    <td>Nadia Schiavinato</td>
+                    <td>Universidad de Buenos Aires y CONICET</td>
+                  </tr>
+                  <tr>
+                    <td>Análisis de la propuesta para la enseñanza de la investigación educativa y seguimiento de trayectorias en entornos digitales</td>
+                    <td>Valeria Moschetta, María Ruiz Juri</td>
+                    <td>Universidad Blas Pascal</td>
+                  </tr>
+                  <tr>
+                    <td>El uso de rúbricas como herramientas orientadoras del proceso de construcción del proyecto de innovación educativa</td>
+                    <td>Víctor Sajoza Juric, Sandra Della Giustina</td>
+                    <td>Universidad Nacional de Córdoba e I.U. River Plate</td>
+                  </tr>
+                  <tr>
+                    <td>Los grupos de escritura como espacios de formación para la investigación</td>
+                    <td>Laura Colombo, Andrea Iglesias</td>
+                    <td>Universidad de Buenos Aires y CONICET</td>
+                  </tr>
+                  <tr>
+                    <td>Cuando la tesis se vuelve diálogo: narrar la defensa doctoral como experiencia colectiva de formación</td>
+                    <td>Gustavo Vicini, M. Florencia Lapadula, Rodrigo Braun</td>
+                    <td>Universidad Nacional de Mar del Plata (UNMDP)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= INTEGRANTES Y HOMENAJE ================= -->
+  <section id="integrantes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Comunidad académica federal</span>
+        <h2>Integrantes y Legado Fundador</h2>
+        <p>
+          Investigadoras y docentes de universidades nacionales, privadas y del exterior que sostienen el trabajo colaborativo del grupo.
+        </p>
+      </div>
+
+      <!-- HOMENAJE IN MEMORIAM A CATALINA WAINERMAN -->
+      <article class="homenaje-card" aria-label="Homenaje In Memoriam a la Dra. Catalina Wainerman">
+        <div class="homenaje-badge">In Memoriam · Fundadora y Legado del Grupo de Trabajo</div>
+
+        <div class="homenaje-grid">
+          <div class="portrait-box">
+            <img
+              src="https://lh3.googleusercontent.com/d/1dd_dy-Jko0IUvlZHpCKXpUQrU6QBuRKk"
+              onerror="this.onerror=null;this.src='https://drive.google.com/uc?export=view&id=1dd_dy-Jko0IUvlZHpCKXpUQrU6QBuRKk';"
+              alt="Retrato de la Dra. Catalina Wainerman"
+            />
+            <div class="portrait-caption">
+              <strong>Dra. Catalina Wainerman</strong><br />
+              Fallecida el 31 de octubre de 2026<br />
+              <a href="https://drive.google.com/file/d/1dd_dy-Jko0IUvlZHpCKXpUQrU6QBuRKk/view?usp=drive_link" target="_blank" rel="noopener" style="font-size: 0.76rem;">Ver foto en Drive ↗</a>
+            </div>
+          </div>
+
+          <div class="homenaje-bio">
+            <h3>Dra. Catalina Wainerman</h3>
+            <div class="homenaje-dates">
+              Fundadora del Grupo de Trabajo · Universidad de San Andrés – CONICET · († 31 de octubre de 2026)
+            </div>
+            <p>
+              Socióloga por la Universidad de Buenos Aires y Ph.D. en Sociología por Cornell University (Estados Unidos), fue Investigadora Superior del CONICET y profesora emérita y directora del Programa de Posgrado en Educación de la Universidad de San Andrés.
+            </p>
+            <p>
+              Maestra de generaciones de investigadores en Ciencias Sociales, dedicó sus últimas décadas de labor académica al estudio riguroso de la trastienda de la investigación, la enseñanza de la metodología y el rol crucial de la dirección y supervisión de tesis de posgrado.
+            </p>
+            <p>
+              En 2023 impulsó y fundó este Grupo de Trabajo en la SAIE. Tras su fallecimiento el 31 de octubre de 2026, su lucidez intelectual, su generosidad formativa y su compromiso con la calidad científica permanecen como el legado vivo que guía nuestras investigaciones y espacios de formación.
+            </p>
+          </div>
+
+          <div>
+            <div class="video-box">
+              <div class="video-ratio">
+                <iframe
+                  src="https://drive.google.com/file/d/1MpRqQ2LFhDXB4TPUhiC7tNifOic-9uh9/preview"
+                  title="Video homenaje a la Dra. Catalina Wainerman"
+                  allow="autoplay; fullscreen"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="video-caption">
+                <span>Video homenaje · Dra. Catalina Wainerman</span>
+                <a href="https://drive.google.com/file/d/1MpRqQ2LFhDXB4TPUhiC7tNifOic-9uh9/view?usp=drive_link" target="_blank" rel="noopener">
+                  Abrir en Drive ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- GRILLA DE INTEGRANTES ACTIVAS -->
+      <div class="integrantes-grid">
+        <article class="member-card">
+          <div>
+            <div class="member-avatar">AA</div>
+            <h3>Mg. Andrea Beatriz Álvarez</h3>
+            <p class="member-inst">Universidad Nacional de Jujuy (UNJu)</p>
+          </div>
+          <div class="member-mail">
+            <a href="mailto:abalvarez@fhycs.unju.edu.ar">abalvarez@fhycs.unju.edu.ar</a>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div>
+            <div class="member-avatar">CL</div>
+            <h3>Dra. Corina Silvia Lusquiños</h3>
+            <p class="member-inst">Universidad Blas Pascal (UBP)</p>
+          </div>
+          <div class="member-mail">
+            <a href="mailto:clusquinos@gmail.com">clusquinos@gmail.com</a>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div>
+            <div class="member-avatar">LS</div>
+            <h3>Dra. Liliana Olga Sanjurjo</h3>
+            <p class="member-inst">Universidad Nacional de Rosario (UNR)</p>
+          </div>
+          <div class="member-mail">
+            <a href="mailto:lilianaolgasanjurjo@gmail.com">lilianaolgasanjurjo@gmail.com</a>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div>
+            <div class="member-avatar">CG</div>
+            <h3>Mg. Celia Fabiana Galvalisi</h3>
+            <p class="member-inst">Universidad Nacional de Villa María (UNVM)</p>
+          </div>
+          <div class="member-mail">
+            <a href="mailto:cgalvalisi@unvm.edu.ar">cgalvalisi@unvm.edu.ar</a>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div>
+            <div class="member-avatar">SP</div>
+            <h3>Sandra Pittet</h3>
+            <p class="member-inst">Universidad Nacional de Rosario (UNR)</p>
+          </div>
+          <div class="member-mail">
+            <a href="mailto:sandrap647@gmail.com">sandrap647@gmail.com</a>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div>
+            <div class="member-avatar">AS</div>
+            <h3>Esp. María Angélica Sangronis</h3>
+            <p class="member-inst">Instituto Tecnológico de Buenos Aires (ITBA)</p>
+          </div>
+          <div class="member-mail">
+            <a href="mailto:asangronis@hotmail.com">asangronis@hotmail.com</a>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div>
+            <div class="member-avatar">LB</div>
+            <h3>Lilián Bentancur</h3>
+            <p class="member-inst">Universidad CLAEH – Uruguay</p>
+          </div>
+          <div class="member-mail">
+            <a href="mailto:lbentancur@claeh.edu.uy">lbentancur@claeh.edu.uy</a>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div>
+            <div class="member-avatar">NS</div>
+            <h3>Dra. Natalia Sgreccia</h3>
+            <p class="member-inst">Universidad Nacional de Rosario – CONICET</p>
+          </div>
+          <div class="member-mail">
+            <a href="mailto:nataliasgreccia@gmail.com">nataliasgreccia@gmail.com</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PIE DE PÁGINA ================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <svg width="42" height="42" viewBox="0 0 100 100" aria-hidden="true">
+              <rect x="6" y="6" width="41" height="41" rx="3" fill="#3a63c4" />
+              <text x="26.5" y="34" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="24">S</text>
+              <rect x="53" y="13" width="41" height="41" rx="3" fill="#a248ab" />
+              <text x="73.5" y="41" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="24">A</text>
+              <rect x="6" y="53" width="41" height="41" rx="3" fill="#a248ab" />
+              <text x="26.5" y="81" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="24">I</text>
+              <rect x="53" y="60" width="41" height="34" rx="3" fill="#3a63c4" />
+              <text x="73.5" y="84" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="700" font-size="22">E</text>
+            </svg>
+            <div>
+              <h3>GT Formación para la Investigación</h3>
+              <span style="font-size: 0.82rem; color: rgba(255,255,255,0.75);">Sociedad Argentina de Investigación en Educación (SAIE)</span>
+            </div>
+          </div>
+          <p style="font-size: 0.88rem; max-width: 390px;">
+            Grupo de trabajo interinstitucional dedicado al estudio, intercambio y fortalecimiento pedagógico de la formación de investigadores y la dirección de tesis en educación superior.
+          </p>
+        </div>
+
+        <div>
+          <h4>Secciones</h4>
+          <ul>
+            <li><a href="#presentacion">Presentación del grupo</a></li>
+            <li><a href="#objetivos">Objetivos institucionales</a></li>
+            <li><a href="#tematicas">Temáticas y problemáticas</a></li>
+            <li><a href="#formacion">Formación y Coloquio</a></li>
+            <li><a href="#integrantes">Integrantes y homenaje</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contacto y enlaces</h4>
+          <ul>
+            <li>Correo del grupo: <a href="mailto:gtfi.saie@gmail.com">gtfi.saie@gmail.com</a></li>
+            <li><a href="RESOLUCIÓN DIPLOMATURA.pdf" target="_blank" rel="noopener">Resolución Diplomatura UNRN (PDF)</a></li>
+            <li><a href="#coloquio-ponencias">Ponencias VI Coloquio SAIE</a></li>
+            <li><a href="https://saie.org.ar" target="_blank" rel="noopener">Sitio oficial de la SAIE ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Grupo de Trabajo «Formación para la investigación» · Sociedad Argentina de Investigación en Educación (SAIE).</span>
+        <span>En memoria de la Dra. Catalina Wainerman (Fundadora).</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
